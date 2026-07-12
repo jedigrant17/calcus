@@ -538,12 +538,12 @@ function filterCurrencyOptions() {
   toOpts.forEach(opt => {
     opt.style.display = opt.textContent.toLowerCase().includes(query) ? '' : 'none';
   });
-  if (fromUnitEl.selectedOptions.length && fromUnitEl.selectedOptions[0].style.display === 'none') {
-    const firstVis = fromUnitEl.querySelector('option[style*="display: block"], option[style=""]');
+  if (fromUnitEl.value && fromUnitEl.querySelector(`option[value="${fromUnitEl.value}"]`)?.style.display === 'none') {
+    const firstVis = Array.from(fromOpts).find(o => o.style.display !== 'none');
     if (firstVis) fromUnitEl.value = firstVis.value;
   }
-  if (toUnitEl.selectedOptions.length && toUnitEl.selectedOptions[0].style.display === 'none') {
-    const firstVis = toUnitEl.querySelector('option[style*="display: block"], option[style=""]');
+  if (toUnitEl.value && toUnitEl.querySelector(`option[value="${toUnitEl.value}"]`)?.style.display === 'none') {
+    const firstVis = Array.from(toOpts).find(o => o.style.display !== 'none');
     if (firstVis) toUnitEl.value = firstVis.value;
   }
   convert();

@@ -1,0 +1,517 @@
+// ===================== TABS =====================
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ===================== CALCULATOR =====================
+const expressionEl = document.getElementById('expression');
+const resultEl = document.getElementById('result');
+
+let current = '0';
+let previous = '';
+let operation = null;
+let resetNext = false;
+
+function updateDisplay() {
+  resultEl.textContent = current.length > 14 ? parseFloat(current).toExponential(6) : current;
+}
+
+function inputDigit(digit) {
+  if (resetNext) {
+    current = '';
+    resetNext = false;
+  }
+  if (digit === '.' && current.includes('.')) return;
+  if (current === '0' && digit !== '.') current = '';
+  current += digit;
+  updateDisplay();
+}
+
+function handleOperator(op) {
+  const num = parseFloat(current);
+  if (operation && !resetNext) {
+    compute();
+  } else {
+    previous = current;
+  }
+  operation = op;
+  resetNext = true;
+  expressionEl.textContent = `${previous} ${opSymbol(op)}`;
+}
+
+function opSymbol(op) {
+  return { add: '+', subtract: '−', multiply: '×', divide: '÷' }[op] || op;
+}
+
+function compute() {
+  const prev = parseFloat(previous);
+  const curr = parseFloat(current);
+  if (isNaN(prev) || isNaN(curr)) return;
+  let result;
+  switch (operation) {
+    case 'add': result = prev + curr; break;
+    case 'subtract': result = prev - curr; break;
+    case 'multiply': result = prev * curr; break;
+    case 'divide': result = curr === 0 ? 'Error' : prev / curr; break;
+    default: return;
+  }
+  const expr = `${previous} ${opSymbol(operation)} ${current}`;
+  expressionEl.textContent = `${expr} =`;
+  current = typeof result === 'number' ? parseFloat(result.toFixed(10)).toString() : result;
+  operation = null;
+  previous = '';
+  resetNext = true;
+  updateDisplay();
+  if (current !== 'Error') saveCalcHistory(expr, current);
+}
+
+function handleEquals() {
+  if (operation) {
+    compute();
+  } else if (previous) {
+    expressionEl.textContent = `${previous} =`;
+  }
+}
+
+document.querySelectorAll('#calculator .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const action = btn.dataset.action;
+    if (!isNaN(action) || action === 'decimal') {
+      inputDigit(action === 'decimal' ? '.' : action);
+    } else if (['add', 'subtract', 'multiply', 'divide'].includes(action)) {
+      handleOperator(action);
+    } else if (action === 'equals') {
+      handleEquals();
+    } else if (action === 'clear') {
+      current = '0';
+      previous = '';
+      operation = null;
+      resetNext = false;
+      expressionEl.textContent = '';
+      updateDisplay();
+    } else if (action === 'backspace') {
+      if (resetNext) return;
+      current = current.length > 1 ? current.slice(0, -1) : '0';
+      updateDisplay();
+    } else if (action === 'negate') {
+      if (current !== '0') {
+        current = current.startsWith('-') ? current.slice(1) : '-' + current;
+        updateDisplay();
+      }
+    }
+  });
+});
+
+// Keyboard support
+document.addEventListener('keydown', e => {
+  if (document.getElementById('fromValue') === document.activeElement) return;
+  const key = e.key;
+  if (/\d/.test(key)) {
+    document.querySelector(`[data-action="${key}"]`)?.click();
+  } else if (key === '.') {
+    document.querySelector('[data-action="decimal"]')?.click();
+  } else if (key === '+') {
+    document.querySelector('[data-action="add"]')?.click();
+  } else if (key === '-') {
+    document.querySelector('[data-action="subtract"]')?.click();
+  } else if (key === '*') {
+    document.querySelector('[data-action="multiply"]')?.click();
+  } else if (key === '/') {
+    e.preventDefault();
+    document.querySelector('[data-action="divide"]')?.click();
+  } else if (key === 'Enter' || key === '=') {
+    document.querySelector('[data-action="equals"]')?.click();
+  } else if (key === 'Backspace') {
+    document.querySelector('[data-action="backspace"]')?.click();
+  } else if (key === 'Escape') {
+    document.querySelector('[data-action="clear"]')?.click();
+  }
+});
+
+// ===================== HISTORY =====================
+const MAX_HISTORY = 50;
+let calcHistory = JSON.parse(localStorage.getItem('calcHistory') || '[]');
+let convHistory = JSON.parse(localStorage.getItem('convHistory') || '[]');
+
+function saveCalcHistory(expression, result) {
+  calcHistory.unshift({ expression, result, timestamp: Date.now() });
+  if (calcHistory.length > MAX_HISTORY) calcHistory.pop();
+  localStorage.setItem('calcHistory', JSON.stringify(calcHistory));
+  renderCalcHistory();
+}
+
+function saveConvHistory(category, fromVal, fromUnit, toVal, toUnit) {
+  if (_loadingHistory) return;
+  convHistory.unshift({ category, fromVal, fromUnit, toVal, toUnit, timestamp: Date.now() });
+  if (convHistory.length > MAX_HISTORY) convHistory.pop();
+  localStorage.setItem('convHistory', JSON.stringify(convHistory));
+  renderConvHistory();
+}
+
+function renderCalcHistory() {
+  const list = document.getElementById('calcHistoryList');
+  const header = list.closest('.history-panel').querySelector('.clear-history');
+  if (!calcHistory.length) {
+    list.innerHTML = '<div class="history-empty">No calculations yet</div>';
+    header.classList.add('hidden');
+    return;
+  }
+  header.classList.remove('hidden');
+  list.innerHTML = calcHistory.map((item, i) =>
+    `<div class="history-item" data-index="${i}" data-type="calc">
+      <span class="h-expr">${escapeHtml(item.expression)}</span>
+      <span class="h-result">${escapeHtml(item.result)}</span>
+    </div>`
+  ).join('');
+  list.querySelectorAll('.history-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.index);
+      const item = calcHistory[idx];
+      if (item) {
+        current = item.result;
+        previous = '';
+        operation = null;
+        resetNext = true;
+        expressionEl.textContent = '';
+        updateDisplay();
+        document.querySelector('[data-tab="calculator"]').click();
+      }
+    });
+  });
+}
+
+function renderConvHistory() {
+  const list = document.getElementById('convHistoryList');
+  const header = list.closest('.history-panel').querySelector('.clear-history');
+  if (!convHistory.length) {
+    list.innerHTML = '<div class="history-empty">No conversions yet</div>';
+    header.classList.add('hidden');
+    return;
+  }
+  header.classList.remove('hidden');
+  list.innerHTML = convHistory.map((item, i) =>
+    `<div class="history-item" data-index="${i}" data-type="conv">
+      <span class="h-conv-label">${item.category}</span>
+      <span class="h-conv-detail">${escapeHtml(item.fromVal)} ${item.fromUnit} →</span>
+      <span class="h-conv-result">${escapeHtml(item.toVal)} ${item.toUnit}</span>
+    </div>`
+  ).join('');
+  list.querySelectorAll('.history-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.index);
+      const item = convHistory[idx];
+      if (item) {
+        _loadingHistory = true;
+        categoryEl.value = item.category;
+        populateUnits();
+        setTimeout(() => {
+          fromUnitEl.value = item.fromUnit;
+          toUnitEl.value = item.toUnit;
+          fromValueEl.value = item.fromVal;
+          convert();
+          _loadingHistory = false;
+          document.querySelector('[data-tab="converter"]').click();
+        }, 0);
+      }
+    });
+  });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function clearCalcHistory() {
+  calcHistory = [];
+  localStorage.removeItem('calcHistory');
+  renderCalcHistory();
+}
+
+function clearConvHistory() {
+  convHistory = [];
+  localStorage.removeItem('convHistory');
+  renderConvHistory();
+}
+
+document.querySelectorAll('.history-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const panel = document.getElementById(btn.dataset.panel + 'HistoryPanel');
+    panel.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('.clear-history').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.target === 'calc') clearCalcHistory();
+    else clearConvHistory();
+  });
+});
+
+let _loadingHistory = false;
+
+// ===================== CONVERTER =====================
+const units = {
+  length: {
+    meter: 1,
+    kilometer: 1000,
+    centimeter: 0.01,
+    millimeter: 0.001,
+    inch: 0.0254,
+    foot: 0.3048,
+    yard: 0.9144,
+    mile: 1609.344
+  },
+  weight: {
+    kilogram: 1,
+    gram: 0.001,
+    milligram: 0.000001,
+    pound: 0.453592,
+    ounce: 0.0283495,
+    ton: 1000
+  },
+  temperature: {
+    celsius: 'Celsius',
+    fahrenheit: 'Fahrenheit',
+    kelvin: 'Kelvin'
+  },
+  volume: {
+    liter: 1,
+    milliliter: 0.001,
+    gallon: 3.78541,
+    quart: 0.946353,
+    pint: 0.473176,
+    cup: 0.236588,
+    fluid_ounce: 0.0295735,
+    cubic_meter: 1000,
+    cubic_foot: 28.3168
+  },
+  area: {
+    square_meter: 1,
+    square_kilometer: 1000000,
+    square_foot: 0.092903,
+    square_inch: 0.00064516,
+    acre: 4046.86,
+    hectare: 10000,
+    square_mile: 2589988.11
+  }
+};
+
+const fallbackRates = {
+  USD: 1, EUR: 0.92, GBP: 0.79, JPY: 149.5, CNY: 7.24, INR: 83.5,
+  CAD: 1.36, AUD: 1.54, CHF: 0.88, KRW: 1320, SEK: 10.45, NOK: 10.65,
+  DKK: 6.85, NZD: 1.65, MXN: 17.2, SGD: 1.34, HKD: 7.82, TRY: 30.5,
+  BRL: 4.95, ZAR: 18.5, RUB: 92.5, PLN: 4.02, THB: 35.5, IDR: 15600,
+  MYR: 4.72, PHP: 56.2
+};
+
+const currencySymbols = {
+  USD: '$', EUR: '€', GBP: '£', JPY: '¥', CNY: '¥', INR: '₹',
+  CAD: 'C$', AUD: 'A$', CHF: 'Fr', KRW: '₩', SEK: 'kr', NOK: 'kr',
+  DKK: 'kr', NZD: 'NZ$', MXN: 'Mex$', SGD: 'S$', HKD: 'HK$',
+  TRY: '₺', BRL: 'R$', ZAR: 'R', RUB: '₽', PLN: 'zł', THB: '฿',
+  IDR: 'Rp', MYR: 'RM', PHP: '₱'
+};
+
+let exchangeRates = { ...fallbackRates };
+let ratesLastUpdated = null;
+let ratesStatus = 'fallback';
+
+async function fetchRates() {
+  const now = Date.now();
+  if (ratesLastUpdated && now - ratesLastUpdated < 300000) return;
+  const rateInfo = document.getElementById('rateInfo');
+  rateInfo.classList.remove('hidden', 'error');
+  rateInfo.classList.add('loading');
+  rateInfo.textContent = 'Fetching live rates';
+  try {
+    const res = await fetch('https://api.frankfurter.app/latest?from=USD');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    Object.assign(exchangeRates, data.rates, { USD: 1 });
+    ratesLastUpdated = now;
+    ratesStatus = 'live';
+    rateInfo.classList.remove('loading');
+    rateInfo.textContent = `Rates updated just now`;
+  } catch {
+    ratesStatus = 'fallback';
+    rateInfo.classList.remove('loading');
+    rateInfo.classList.add('error');
+    rateInfo.innerHTML = 'Using approximate rates <button class="refresh-btn" id="retryRates">Retry</button>';
+    document.getElementById('retryRates')?.addEventListener('click', fetchRates);
+  }
+}
+
+units.currency = { ...fallbackRates };
+
+const unitLabels = {
+  meter: 'Meter', kilometer: 'Kilometer', centimeter: 'Centimeter',
+  millimeter: 'Millimeter', inch: 'Inch', foot: 'Foot', yard: 'Yard', mile: 'Mile',
+  kilogram: 'Kilogram', gram: 'Gram', milligram: 'Milligram', pound: 'Pound',
+  ounce: 'Ounce', ton: 'Ton',
+  celsius: '°C', fahrenheit: '°F', kelvin: 'K',
+  liter: 'Liter', milliliter: 'Milliliter', gallon: 'Gallon', quart: 'Quart',
+  pint: 'Pint', cup: 'Cup', fluid_ounce: 'Fluid Ounce', cubic_meter: 'm³',
+  cubic_foot: 'ft³',
+  square_meter: 'm²', square_kilometer: 'km²', square_foot: 'ft²',
+  square_inch: 'in²', acre: 'Acre', hectare: 'Hectare', square_mile: 'mi²',
+  USD: 'USD ($)', EUR: 'EUR (€)', GBP: 'GBP (£)', JPY: 'JPY (¥)',
+  CNY: 'CNY (¥)', INR: 'INR (₹)', CAD: 'CAD (C$)', AUD: 'AUD (A$)',
+  CHF: 'CHF (Fr)', KRW: 'KRW (₩)', SEK: 'SEK (kr)', NOK: 'NOK (kr)',
+  DKK: 'DKK (kr)', NZD: 'NZD (NZ$)', MXN: 'MXN (Mex$)', SGD: 'SGD (S$)',
+  HKD: 'HKD (HK$)', TRY: 'TRY (₺)', BRL: 'BRL (R$)', ZAR: 'ZAR (R)',
+  RUB: 'RUB (₽)', PLN: 'PLN (zł)', THB: 'THB (฿)', IDR: 'IDR (Rp)',
+  MYR: 'MYR (RM)', PHP: 'PHP (₱)'
+};
+
+const categoryEl = document.getElementById('category');
+const fromUnitEl = document.getElementById('fromUnit');
+const toUnitEl = document.getElementById('toUnit');
+const fromValueEl = document.getElementById('fromValue');
+const toValueEl = document.getElementById('toValue');
+const swapBtn = document.getElementById('swapBtn');
+const conversionList = document.getElementById('conversionList');
+
+function populateUnits() {
+  const cat = categoryEl.value;
+  const rateInfo = document.getElementById('rateInfo');
+  if (cat === 'currency') {
+    rateInfo.classList.remove('hidden');
+    if (ratesStatus === 'live' && ratesLastUpdated) {
+      const ago = Math.floor((Date.now() - ratesLastUpdated) / 1000);
+      rateInfo.textContent = ago < 60 ? 'Rates updated just now' : `Rates updated ${Math.floor(ago / 60)}m ago`;
+      rateInfo.classList.remove('error', 'loading');
+    }
+    fetchRates().then(() => {
+      if (ratesStatus === 'live') {
+        units.currency = { ...exchangeRates };
+      }
+      convert();
+    });
+  } else {
+    rateInfo.classList.add('hidden');
+    convert();
+  }
+  const unitKeys = Object.keys(units[cat]);
+  fromUnitEl.innerHTML = '';
+  toUnitEl.innerHTML = '';
+  unitKeys.forEach((key, i) => {
+    fromUnitEl.innerHTML += `<option value="${key}">${unitLabels[key] || key}</option>`;
+    toUnitEl.innerHTML += `<option value="${key}">${unitLabels[key] || key}</option>`;
+  });
+  if (unitKeys.length > 1) {
+    toUnitEl.selectedIndex = 1;
+  }
+}
+
+function convertValue(value, from, to, cat) {
+  if (cat === 'temperature') {
+    return convertTemperature(value, from, to);
+  }
+  const u = units[cat];
+  const base = value * u[from];
+  return base / u[to];
+}
+
+function convertTemperature(value, from, to) {
+  let celsius;
+  if (from === 'celsius') celsius = value;
+  else if (from === 'fahrenheit') celsius = (value - 32) * 5 / 9;
+  else celsius = value - 273.15;
+
+  if (to === 'celsius') return celsius;
+  if (to === 'fahrenheit') return celsius * 9 / 5 + 32;
+  return celsius + 273.15;
+}
+
+function convert() {
+  const cat = categoryEl.value;
+  const from = fromUnitEl.value;
+  const to = toUnitEl.value;
+  const val = parseFloat(fromValueEl.value);
+  if (isNaN(val)) {
+    toValueEl.value = '';
+    return;
+  }
+  if (cat === 'currency' && ratesStatus === 'live') {
+    units.currency = { ...exchangeRates };
+  }
+  const result = convertValue(val, from, to, cat);
+  const display = cat === 'currency'
+    ? parseFloat(result.toFixed(4)).toString()
+    : typeof result === 'number' ? parseFloat(result.toFixed(10)).toString() : result;
+  toValueEl.value = display;
+
+  showAllConversions(val, from, cat);
+  saveConvHistory(cat, fromValueEl.value, from, display, to);
+}
+
+function showAllConversions(value, from, cat) {
+  conversionList.innerHTML = '<h3>All Conversions</h3>';
+  const unitKeys = Object.keys(units[cat]);
+  if (cat === 'temperature') {
+    const inCelsius = convertTemperature(value, from, 'celsius');
+    unitKeys.forEach(key => {
+      const result = convertTemperature(inCelsius, 'celsius', key);
+      const div = document.createElement('div');
+      div.className = 'conv-item';
+      div.innerHTML = `<span class="conv-label">${unitLabels[key]}</span><span class="conv-value">${parseFloat(result.toFixed(6))}</span>`;
+      conversionList.appendChild(div);
+    });
+    return;
+  }
+  if (cat === 'currency') {
+    const u = units[cat];
+    const base = value * u[from];
+    unitKeys.forEach(key => {
+      const result = base / u[key];
+      const div = document.createElement('div');
+      div.className = 'conv-item';
+      const sym = currencySymbols[key] || '';
+      div.innerHTML = `<span class="conv-label">${unitLabels[key] || key}</span><span class="conv-value">${sym}${parseFloat(result.toFixed(4))}</span>`;
+      conversionList.appendChild(div);
+    });
+    return;
+  }
+  const u = units[cat];
+  const base = value * u[from];
+  unitKeys.forEach(key => {
+    const result = base / u[key];
+    const div = document.createElement('div');
+    div.className = 'conv-item';
+    div.innerHTML = `<span class="conv-label">${unitLabels[key]}</span><span class="conv-value">${parseFloat(result.toFixed(6))}</span>`;
+    conversionList.appendChild(div);
+  });
+}
+
+categoryEl.addEventListener('change', populateUnits);
+fromUnitEl.addEventListener('change', convert);
+toUnitEl.addEventListener('change', convert);
+fromValueEl.addEventListener('input', convert);
+
+swapBtn.addEventListener('click', () => {
+  const temp = fromUnitEl.value;
+  fromUnitEl.value = toUnitEl.value;
+  toUnitEl.value = temp;
+  convert();
+});
+
+setInterval(() => {
+  if (ratesLastUpdated && categoryEl.value === 'currency') {
+    const rateInfo = document.getElementById('rateInfo');
+    const ago = Math.floor((Date.now() - ratesLastUpdated) / 1000);
+    rateInfo.textContent = ago < 60 ? 'Rates updated just now' : `Rates updated ${Math.floor(ago / 60)}m ago`;
+    rateInfo.classList.remove('error', 'loading');
+  }
+}, 30000);
+
+document.getElementById('rateInfo').classList.add('hidden');
+renderCalcHistory();
+renderConvHistory();
+populateUnits();

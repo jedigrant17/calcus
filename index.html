@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calc & Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="calculator">Calculator</button>
+      <button class="tab" data-tab="converter">Converter</button>
+    </div>
+
+    <!-- CALCULATOR -->
+    <div id="calculator" class="panel active">
+      <div class="display">
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+      </div>
+      <div class="buttons">
+        <button class="btn span-2" data-action="clear">C</button>
+        <button class="btn" data-action="backspace">⌫</button>
+        <button class="btn operator" data-action="divide">÷</button>
+        <button class="btn" data-action="7">7</button>
+        <button class="btn" data-action="8">8</button>
+        <button class="btn" data-action="9">9</button>
+        <button class="btn operator" data-action="multiply">×</button>
+        <button class="btn" data-action="4">4</button>
+        <button class="btn" data-action="5">5</button>
+        <button class="btn" data-action="6">6</button>
+        <button class="btn operator" data-action="subtract">−</button>
+        <button class="btn" data-action="1">1</button>
+        <button class="btn" data-action="2">2</button>
+        <button class="btn" data-action="3">3</button>
+        <button class="btn operator" data-action="add">+</button>
+        <button class="btn" data-action="negate">±</button>
+        <button class="btn" data-action="0">0</button>
+        <button class="btn" data-action="decimal">.</button>
+        <button class="btn equals" data-action="equals">=</button>
+      </div>
+      <button class="history-toggle" data-panel="calc">⌛ History</button>
+      <div id="calcHistoryPanel" class="history-panel">
+        <div class="history-header">
+          <span>Recent Calculations</span>
+          <button class="clear-history hidden" data-target="calc">Clear</button>
+        </div>
+        <div class="history-list" id="calcHistoryList">
+          <div class="history-empty">No calculations yet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONVERTER -->
+    <div id="converter" class="panel">
+      <div class="converter-form">
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="length">Length</option>
+            <option value="weight">Weight</option>
+            <option value="temperature">Temperature</option>
+            <option value="volume">Volume</option>
+            <option value="area">Area</option>
+            <option value="currency">Currency</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fromUnit">From</label>
+            <select id="fromUnit"></select>
+          </div>
+          <div class="form-group">
+            <label for="toUnit">To</label>
+            <select id="toUnit"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fromValue">Value</label>
+            <input type="number" id="fromValue" value="1" step="any">
+          </div>
+          <div class="form-group">
+            <label for="toValue">Result</label>
+            <input type="text" id="toValue" readonly>
+          </div>
+        </div>
+        <button class="btn swap-btn" id="swapBtn">⇄ Swap Units</button>
+        <div id="rateInfo" class="rate-info hidden"></div>
+      </div>
+      <div class="conversion-list" id="conversionList">
+        <h3>All Conversions</h3>
+      </div>
+      <button class="history-toggle" data-panel="conv">⌛ History</button>
+      <div id="convHistoryPanel" class="history-panel">
+        <div class="history-header">
+          <span>Recent Conversions</span>
+          <button class="clear-history hidden" data-target="conv">Clear</button>
+        </div>
+        <div class="history-list" id="convHistoryList">
+          <div class="history-empty">No conversions yet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

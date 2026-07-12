@@ -516,6 +516,19 @@ const currencySearchGroup = document.getElementById('currencySearchGroup');
 function populateUnits() {
   const cat = categoryEl.value;
   const rateInfo = document.getElementById('rateInfo');
+  const unitKeys = Object.keys(units[cat]).sort();
+  fromUnitEl.innerHTML = '';
+  toUnitEl.innerHTML = '';
+  unitKeys.forEach((key, i) => {
+    const f = codeToFlag(key);
+    const flag = cat === 'currency' && f ? f + ' ' : '';
+    const label = flag + (unitLabels[key] || key);
+    fromUnitEl.innerHTML += `<option value="${key}">${label}</option>`;
+    toUnitEl.innerHTML += `<option value="${key}">${label}</option>`;
+  });
+  if (unitKeys.length > 1) {
+    toUnitEl.selectedIndex = 1;
+  }
   if (cat === 'currency') {
     rateInfo.classList.remove('hidden');
     currencySearchGroup.style.display = 'block';
@@ -524,6 +537,7 @@ function populateUnits() {
       rateInfo.textContent = ago < 60 ? 'Rates updated just now' : `Rates updated ${Math.floor(ago / 60)}m ago`;
       rateInfo.classList.remove('error', 'loading');
     }
+    filterCurrencyOptions();
     fetchRates().then(() => {
       if (ratesStatus === 'live') {
         units.currency = { ...exchangeRates };
@@ -534,21 +548,8 @@ function populateUnits() {
     rateInfo.classList.add('hidden');
     currencySearchGroup.style.display = 'none';
     currencySearchEl.value = '';
-    convert();
+    filterCurrencyOptions();
   }
-  const unitKeys = Object.keys(units[cat]).sort();
-  fromUnitEl.innerHTML = '';
-  toUnitEl.innerHTML = '';
-  unitKeys.forEach((key, i) => {
-    const flag = cat === 'currency' ? codeToFlag(key) + ' ' : '';
-    const label = flag + (unitLabels[key] || key);
-    fromUnitEl.innerHTML += `<option value="${key}">${label}</option>`;
-    toUnitEl.innerHTML += `<option value="${key}">${label}</option>`;
-  });
-  if (unitKeys.length > 1) {
-    toUnitEl.selectedIndex = 1;
-  }
-  filterCurrencyOptions();
 }
 
 function filterCurrencyOptions() {

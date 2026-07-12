@@ -296,6 +296,30 @@ body {
   color: #ff5570;
 }
 
+#currencySearchGroup {
+  transition: all 0.2s;
+}
+
+#currencySearch {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #1a2a4a;
+  color: #eee;
+  font-size: 13px;
+  outline: none;
+  transition: background 0.2s;
+}
+
+#currencySearch:focus {
+  background: #223a5a;
+}
+
+#currencySearch::placeholder {
+  color: #556;
+}
+
 /* ---- HISTORY ---- */
 
 .history-toggle {

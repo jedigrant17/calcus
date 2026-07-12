@@ -308,7 +308,28 @@ const fallbackRates = {
   CAD: 1.36, AUD: 1.54, CHF: 0.88, KRW: 1320, SEK: 10.45, NOK: 10.65,
   DKK: 6.85, NZD: 1.65, MXN: 17.2, SGD: 1.34, HKD: 7.82, TRY: 30.5,
   BRL: 4.95, ZAR: 18.5, RUB: 92.5, PLN: 4.02, THB: 35.5, IDR: 15600,
-  MYR: 4.72, PHP: 56.2
+  MYR: 4.72, PHP: 56.2, CZK: 22.8, HUF: 362, ILS: 3.68, ISK: 138,
+  RON: 4.57,
+  AED: 3.67, AFN: 71.5, ALL: 94.5, AMD: 390, ANG: 1.80, AOA: 830,
+  ARS: 825, AWG: 1.80, AZN: 1.70, BAM: 1.80, BBD: 2.00, BDT: 109.5,
+  BGN: 1.80, BHD: 0.376, BIF: 2850, BMD: 1.00, BND: 1.34, BOB: 6.90,
+  BSD: 1.00, BTN: 83.5, BWP: 13.5, BYN: 3.20, BZD: 2.00, CDF: 2500,
+  CLP: 910, COP: 3950, CRC: 540, CUP: 24.0, CVE: 102, DJF: 178,
+  DOP: 56.5, DZD: 135, EGP: 30.9, ERN: 15.0, ETB: 55.8, FJD: 2.25,
+  FKP: 0.79, GEL: 2.65, GHS: 12.3, GIP: 0.79, GMD: 65.5, GNF: 8600,
+  GTQ: 7.75, GYD: 209, HNL: 24.6, HTG: 132, JMD: 155, JOD: 0.709,
+  KES: 148, KGS: 89.0, KHR: 4100, KMF: 455, KWD: 0.308, KYD: 0.833,
+  KZT: 450, LAK: 20600, LBP: 15000, LKR: 310, LRD: 185, LSL: 18.5,
+  LYD: 4.80, MAD: 10.1, MDL: 17.8, MGA: 4500, MKD: 57.0, MMK: 2100,
+  MNT: 3400, MOP: 8.04, MRU: 39.5, MUR: 44.0, MVR: 15.4, MWK: 1690,
+  MZN: 63.5, NAD: 18.5, NGN: 850, NIO: 36.5, NPR: 133, OMR: 0.385,
+  PAB: 1.00, PEN: 3.75, PGK: 3.65, PKR: 278, PYG: 7300, QAR: 3.64,
+  RSD: 108, RWF: 1280, SAR: 3.75, SBD: 8.40, SCR: 13.2, SDG: 600,
+  SHP: 0.79, SLL: 21000, SOS: 570, SRD: 29.0, SSP: 130, STN: 22.5,
+  SVC: 8.75, SYP: 13000, SZL: 18.5, TJS: 10.9, TMT: 3.50, TND: 3.12,
+  TOP: 2.35, TTD: 6.78, TWD: 31.5, TZS: 2480, UAH: 37.5, UGX: 3800,
+  UYU: 38.5, UZS: 12500, VES: 35.0, VND: 24500, VUV: 120, WST: 2.70,
+  XAF: 605, XCD: 2.70, XOF: 605, XPF: 110, YER: 250, ZMW: 20.5, ZWL: 322
 };
 
 const currencySymbols = {
@@ -316,7 +337,29 @@ const currencySymbols = {
   CAD: 'C$', AUD: 'A$', CHF: 'Fr', KRW: '₩', SEK: 'kr', NOK: 'kr',
   DKK: 'kr', NZD: 'NZ$', MXN: 'Mex$', SGD: 'S$', HKD: 'HK$',
   TRY: '₺', BRL: 'R$', ZAR: 'R', RUB: '₽', PLN: 'zł', THB: '฿',
-  IDR: 'Rp', MYR: 'RM', PHP: '₱'
+  IDR: 'Rp', MYR: 'RM', PHP: '₱', CZK: 'Kč', HUF: 'Ft', ILS: '₪',
+  ISK: 'kr', RON: 'lei',
+  AED: 'د.إ', AFN: '؋', ALL: 'L', AMD: '֏', ANG: 'ƒ', AOA: 'Kz',
+  ARS: '$', AWG: 'ƒ', AZN: '₼', BAM: 'KM', BBD: '$', BDT: '৳',
+  BGN: 'лв', BHD: '.د.ب', BIF: 'FBu', BMD: '$', BND: '$', BOB: 'Bs.',
+  BSD: '$', BTN: 'Nu.', BWP: 'P', BYN: 'Br', BZD: '$', CDF: 'FC',
+  CLP: '$', COP: '$', CRC: '₡', CUP: '$', CVE: '$', DJF: 'Fdj',
+  DOP: '$', DZD: 'د.ج', EGP: '£', ERN: 'Nfk', ETB: 'Br', FJD: '$',
+  FKP: '£', GEL: '₾', GHS: '₵', GIP: '£', GMD: 'D', GNF: 'FG',
+  GTQ: 'Q', GYD: '$', HNL: 'L', HTG: 'G', JMD: '$', JOD: 'د.ا',
+  KES: 'KSh', KGS: 'с', KHR: '៛', KMF: 'CF', KWD: 'د.ك', KYD: '$',
+  KZT: '₸', LAK: '₭', LBP: 'ل.ل', LKR: 'Rs', LRD: '$', LSL: 'L',
+  LYD: 'ل.د', MAD: 'د.م.', MDL: 'L', MGA: 'Ar', MKD: 'ден', MMK: 'K',
+  MNT: '₮', MOP: 'MOP$', MRU: 'UM', MUR: '₨', MVR: '.ރ', MWK: 'MK',
+  MZN: 'MT', NAD: '$', NGN: '₦', NIO: 'C$', NPR: 'Rs', OMR: 'ر.ع.',
+  PAB: 'B/.', PEN: 'S/', PGK: 'K', PKR: 'Rs', PYG: '₲', QAR: 'ر.ق',
+  RSD: 'дин', RWF: 'FRw', SAR: '﷼', SBD: '$', SCR: 'SR', SDG: 'ج.س.',
+  SHP: '£', SLL: 'Le', SOS: 'S', SRD: '$', SSP: '£', STN: 'Db',
+  SVC: '$', SYP: '£', SZL: 'L', TJS: 'ЅМ', TMT: 'T', TND: 'د.ت',
+  TOP: 'T$', TTD: '$', TWD: 'NT$', TZS: 'TSh', UAH: '₴', UGX: 'USh',
+  UYU: '$U', UZS: 'сўм', VES: 'Bs.', VND: '₫', VUV: 'VT', WST: 'WS$',
+  XAF: 'FCFA', XCD: '$', XOF: 'CFA', XPF: '₣', YER: '﷼', ZMW: 'ZK',
+  ZWL: 'Z$'
 };
 
 let exchangeRates = { ...fallbackRates };
@@ -361,13 +404,82 @@ const unitLabels = {
   cubic_foot: 'ft³',
   square_meter: 'm²', square_kilometer: 'km²', square_foot: 'ft²',
   square_inch: 'in²', acre: 'Acre', hectare: 'Hectare', square_mile: 'mi²',
-  USD: 'USD ($)', EUR: 'EUR (€)', GBP: 'GBP (£)', JPY: 'JPY (¥)',
-  CNY: 'CNY (¥)', INR: 'INR (₹)', CAD: 'CAD (C$)', AUD: 'AUD (A$)',
-  CHF: 'CHF (Fr)', KRW: 'KRW (₩)', SEK: 'SEK (kr)', NOK: 'NOK (kr)',
-  DKK: 'DKK (kr)', NZD: 'NZD (NZ$)', MXN: 'MXN (Mex$)', SGD: 'SGD (S$)',
-  HKD: 'HKD (HK$)', TRY: 'TRY (₺)', BRL: 'BRL (R$)', ZAR: 'ZAR (R)',
-  RUB: 'RUB (₽)', PLN: 'PLN (zł)', THB: 'THB (฿)', IDR: 'IDR (Rp)',
-  MYR: 'MYR (RM)', PHP: 'PHP (₱)'
+  AED: 'AED (د.إ) - UAE Dirham', AFN: 'AFN (؋) - Afghan Afghani',
+  ALL: 'ALL (L) - Albanian Lek', AMD: 'AMD (֏) - Armenian Dram',
+  ANG: 'ANG (ƒ) - Netherlands Guilder', AOA: 'AOA (Kz) - Angolan Kwanza',
+  ARS: 'ARS ($) - Argentine Peso', AUD: 'AUD (A$) - Australian Dollar',
+  AWG: 'AWG (ƒ) - Aruban Florin', AZN: 'AZN (₼) - Azerbaijani Manat',
+  BAM: 'BAM (KM) - Bosnian Mark', BBD: 'BBD ($) - Barbadian Dollar',
+  BDT: 'BDT (৳) - Bangladeshi Taka', BGN: 'BGN (лв) - Bulgarian Lev',
+  BHD: 'BHD (.د.ب) - Bahraini Dinar', BIF: 'BIF (FBu) - Burundian Franc',
+  BMD: 'BMD ($) - Bermudian Dollar', BND: 'BND ($) - Brunei Dollar',
+  BOB: 'BOB (Bs.) - Bolivian Boliviano', BRL: 'BRL (R$) - Brazilian Real',
+  BSD: 'BSD ($) - Bahamian Dollar', BTN: 'BTN (Nu.) - Bhutanese Ngultrum',
+  BWP: 'BWP (P) - Botswana Pula', BYN: 'BYN (Br) - Belarusian Ruble',
+  BZD: 'BZD ($) - Belize Dollar', CAD: 'CAD (C$) - Canadian Dollar',
+  CDF: 'CDF (FC) - Congolese Franc', CHF: 'CHF (Fr) - Swiss Franc',
+  CLP: 'CLP ($) - Chilean Peso', CNY: 'CNY (¥) - Chinese Yuan',
+  COP: 'COP ($) - Colombian Peso', CRC: 'CRC (₡) - Costa Rican Colón',
+  CUP: 'CUP ($) - Cuban Peso', CVE: 'CVE ($) - Cape Verdean Escudo',
+  CZK: 'CZK (Kč) - Czech Koruna', DJF: 'DJF (Fdj) - Djiboutian Franc',
+  DKK: 'DKK (kr) - Danish Krone', DOP: 'DOP ($) - Dominican Peso',
+  DZD: 'DZD (د.ج) - Algerian Dinar', EGP: 'EGP (£) - Egyptian Pound',
+  ERN: 'ERN (Nfk) - Eritrean Nakfa', ETB: 'ETB (Br) - Ethiopian Birr',
+  EUR: 'EUR (€) - Euro', FJD: 'FJD ($) - Fijian Dollar',
+  FKP: 'FKP (£) - Falkland Islands Pound', GBP: 'GBP (£) - British Pound',
+  GEL: 'GEL (₾) - Georgian Lari', GHS: 'GHS (₵) - Ghanaian Cedi',
+  GIP: 'GIP (£) - Gibraltar Pound', GMD: 'GMD (D) - Gambian Dalasi',
+  GNF: 'GNF (FG) - Guinean Franc', GTQ: 'GTQ (Q) - Guatemalan Quetzal',
+  GYD: 'GYD ($) - Guyanese Dollar', HKD: 'HKD (HK$) - Hong Kong Dollar',
+  HNL: 'HNL (L) - Honduran Lempira', HTG: 'HTG (G) - Haitian Gourde',
+  HUF: 'HUF (Ft) - Hungarian Forint', IDR: 'IDR (Rp) - Indonesian Rupiah',
+  ILS: 'ILS (₪) - Israeli Shekel', INR: 'INR (₹) - Indian Rupee',
+  ISK: 'ISK (kr) - Icelandic Króna', JMD: 'JMD ($) - Jamaican Dollar',
+  JOD: 'JOD (د.ا) - Jordanian Dinar', JPY: 'JPY (¥) - Japanese Yen',
+  KES: 'KES (KSh) - Kenyan Shilling', KGS: 'KGS (с) - Kyrgyzstani Som',
+  KHR: 'KHR (៛) - Cambodian Riel', KMF: 'KMF (CF) - Comorian Franc',
+  KRW: 'KRW (₩) - South Korean Won', KWD: 'KWD (د.ك) - Kuwaiti Dinar',
+  KYD: 'KYD ($) - Cayman Islands Dollar', KZT: 'KZT (₸) - Kazakhstani Tenge',
+  LAK: 'LAK (₭) - Lao Kip', LBP: 'LBP (ل.ل) - Lebanese Pound',
+  LKR: 'LKR (Rs) - Sri Lankan Rupee', LRD: 'LRD ($) - Liberian Dollar',
+  LSL: 'LSL (L) - Lesotho Loti', LYD: 'LYD (ل.د) - Libyan Dinar',
+  MAD: 'MAD (د.م.) - Moroccan Dirham', MDL: 'MDL (L) - Moldovan Leu',
+  MGA: 'MGA (Ar) - Malagasy Ariary', MKD: 'MKD (ден) - Macedonian Denar',
+  MMK: 'MMK (K) - Myanmar Kyat', MNT: 'MNT (₮) - Mongolian Tögrög',
+  MOP: 'MOP (MOP$) - Macanese Pataca', MRU: 'MRU (UM) - Mauritanian Ouguiya',
+  MUR: 'MUR (₨) - Mauritian Rupee', MVR: 'MVR (.ރ) - Maldivian Rufiyaa',
+  MWK: 'MWK (MK) - Malawian Kwacha', MXN: 'MXN (Mex$) - Mexican Peso',
+  MYR: 'MYR (RM) - Malaysian Ringgit', MZN: 'MZN (MT) - Mozambican Metical',
+  NAD: 'NAD ($) - Namibian Dollar', NGN: 'NGN (₦) - Nigerian Naira',
+  NIO: 'NIO (C$) - Nicaraguan Córdoba', NOK: 'NOK (kr) - Norwegian Krone',
+  NPR: 'NPR (Rs) - Nepalese Rupee', NZD: 'NZD (NZ$) - New Zealand Dollar',
+  OMR: 'OMR (ر.ع.) - Omani Rial', PAB: 'PAB (B/.) - Panamanian Balboa',
+  PEN: 'PEN (S/) - Peruvian Sol', PGK: 'PGK (K) - Papua New Guinean Kina',
+  PHP: 'PHP (₱) - Philippine Peso', PKR: 'PKR (Rs) - Pakistani Rupee',
+  PLN: 'PLN (zł) - Polish Zloty', PYG: 'PYG (₲) - Paraguayan Guaraní',
+  QAR: 'QAR (ر.ق) - Qatari Riyal', RON: 'RON (lei) - Romanian Leu',
+  RSD: 'RSD (дин) - Serbian Dinar', RUB: 'RUB (₽) - Russian Ruble',
+  RWF: 'RWF (FRw) - Rwandan Franc', SAR: 'SAR (﷼) - Saudi Riyal',
+  SBD: 'SBD ($) - Solomon Islands Dollar', SCR: 'SCR (SR) - Seychellois Rupee',
+  SDG: 'SDG (ج.س.) - Sudanese Pound', SEK: 'SEK (kr) - Swedish Krona',
+  SGD: 'SGD (S$) - Singapore Dollar', SHP: 'SHP (£) - Saint Helena Pound',
+  SLL: 'SLL (Le) - Sierra Leonean Leone', SOS: 'SOS (S) - Somali Shilling',
+  SRD: 'SRD ($) - Surinamese Dollar', SSP: 'SSP (£) - South Sudanese Pound',
+  STN: 'STN (Db) - São Tomé Dobra', SVC: 'SVC ($) - Salvadoran Colón',
+  SYP: 'SYP (£) - Syrian Pound', SZL: 'SZL (L) - Swazi Lilangeni',
+  THB: 'THB (฿) - Thai Baht', TJS: 'TJS (ЅМ) - Tajikistani Somoni',
+  TMT: 'TMT (T) - Turkmenistani Manat', TND: 'TND (د.ت) - Tunisian Dinar',
+  TOP: 'TOP (T$) - Tongan Paʻanga', TRY: 'TRY (₺) - Turkish Lira',
+  TTD: 'TTD ($) - Trinidad & Tobago Dollar', TWD: 'TWD (NT$) - New Taiwan Dollar',
+  TZS: 'TZS (TSh) - Tanzanian Shilling', UAH: 'UAH (₴) - Ukrainian Hryvnia',
+  UGX: 'UGX (USh) - Ugandan Shilling', USD: 'USD ($) - US Dollar',
+  UYU: 'UYU ($U) - Uruguayan Peso', UZS: 'UZS (сўм) - Uzbekistani Som',
+  VES: 'VES (Bs.) - Venezuelan Bolívar', VND: 'VND (₫) - Vietnamese Đồng',
+  VUV: 'VUV (VT) - Vanuatu Vatu', WST: 'WST (WS$) - Samoan Tālā',
+  XAF: 'XAF (FCFA) - Central African CFA', XCD: 'XCD ($) - East Caribbean Dollar',
+  XOF: 'XOF (CFA) - West African CFA', XPF: 'XPF (₣) - CFP Franc',
+  YER: 'YER (﷼) - Yemeni Rial', ZAR: 'ZAR (R) - South African Rand',
+  ZMW: 'ZMW (ZK) - Zambian Kwacha', ZWL: 'ZWL (Z$) - Zimbabwean Dollar'
 };
 
 const categoryEl = document.getElementById('category');
@@ -377,12 +489,15 @@ const fromValueEl = document.getElementById('fromValue');
 const toValueEl = document.getElementById('toValue');
 const swapBtn = document.getElementById('swapBtn');
 const conversionList = document.getElementById('conversionList');
+const currencySearchEl = document.getElementById('currencySearch');
+const currencySearchGroup = document.getElementById('currencySearchGroup');
 
 function populateUnits() {
   const cat = categoryEl.value;
   const rateInfo = document.getElementById('rateInfo');
   if (cat === 'currency') {
     rateInfo.classList.remove('hidden');
+    currencySearchGroup.style.display = 'block';
     if (ratesStatus === 'live' && ratesLastUpdated) {
       const ago = Math.floor((Date.now() - ratesLastUpdated) / 1000);
       rateInfo.textContent = ago < 60 ? 'Rates updated just now' : `Rates updated ${Math.floor(ago / 60)}m ago`;
@@ -396,9 +511,11 @@ function populateUnits() {
     });
   } else {
     rateInfo.classList.add('hidden');
+    currencySearchGroup.style.display = 'none';
+    currencySearchEl.value = '';
     convert();
   }
-  const unitKeys = Object.keys(units[cat]);
+  const unitKeys = Object.keys(units[cat]).sort();
   fromUnitEl.innerHTML = '';
   toUnitEl.innerHTML = '';
   unitKeys.forEach((key, i) => {
@@ -408,6 +525,28 @@ function populateUnits() {
   if (unitKeys.length > 1) {
     toUnitEl.selectedIndex = 1;
   }
+  filterCurrencyOptions();
+}
+
+function filterCurrencyOptions() {
+  const query = currencySearchEl.value.toLowerCase();
+  const fromOpts = fromUnitEl.querySelectorAll('option');
+  const toOpts = toUnitEl.querySelectorAll('option');
+  fromOpts.forEach(opt => {
+    opt.style.display = opt.textContent.toLowerCase().includes(query) ? '' : 'none';
+  });
+  toOpts.forEach(opt => {
+    opt.style.display = opt.textContent.toLowerCase().includes(query) ? '' : 'none';
+  });
+  if (fromUnitEl.selectedOptions.length && fromUnitEl.selectedOptions[0].style.display === 'none') {
+    const firstVis = fromUnitEl.querySelector('option[style*="display: block"], option[style=""]');
+    if (firstVis) fromUnitEl.value = firstVis.value;
+  }
+  if (toUnitEl.selectedOptions.length && toUnitEl.selectedOptions[0].style.display === 'none') {
+    const firstVis = toUnitEl.querySelector('option[style*="display: block"], option[style=""]');
+    if (firstVis) toUnitEl.value = firstVis.value;
+  }
+  convert();
 }
 
 function convertValue(value, from, to, cat) {
@@ -494,6 +633,7 @@ categoryEl.addEventListener('change', populateUnits);
 fromUnitEl.addEventListener('change', convert);
 toUnitEl.addEventListener('change', convert);
 fromValueEl.addEventListener('input', convert);
+currencySearchEl.addEventListener('input', filterCurrencyOptions);
 
 swapBtn.addEventListener('click', () => {
   const temp = fromUnitEl.value;

@@ -329,7 +329,8 @@ const fallbackRates = {
   SVC: 8.75, SYP: 13000, SZL: 18.5, TJS: 10.9, TMT: 3.50, TND: 3.12,
   TOP: 2.35, TTD: 6.78, TWD: 31.5, TZS: 2480, UAH: 37.5, UGX: 3800,
   UYU: 38.5, UZS: 12500, VES: 35.0, VND: 24500, VUV: 120, WST: 2.70,
-  XAF: 605, XCD: 2.70, XOF: 605, XPF: 110, YER: 250, ZMW: 20.5, ZWL: 322
+  XAF: 605, XCD: 2.70, XOF: 605, XPF: 110, YER: 250, ZMW: 20.5, ZWL: 322,
+  IQD: 1310, IRR: 42000, KPW: 900, SLE: 22.5, XAG: 0.013, XAU: 0.00054, XDR: 0.75, XPD: 0.00035, XPT: 0.00032
 };
 
 const currencySymbols = {
@@ -359,8 +360,23 @@ const currencySymbols = {
   TOP: 'T$', TTD: '$', TWD: 'NT$', TZS: 'TSh', UAH: '₴', UGX: 'USh',
   UYU: '$U', UZS: 'сўм', VES: 'Bs.', VND: '₫', VUV: 'VT', WST: 'WS$',
   XAF: 'FCFA', XCD: '$', XOF: 'CFA', XPF: '₣', YER: '﷼', ZMW: 'ZK',
-  ZWL: 'Z$'
+  ZWL: 'Z$', IQD: 'ع.د', IRR: '﷼', KPW: '₩', SLE: 'Le', XAG: 'Ag',
+  XAU: 'Au', XDR: 'SDR', XPD: 'Pd', XPT: 'Pt'
 };
+
+const flagOverrides = {
+  EUR: 'EU', GBP: 'GB', XPF: 'PF',
+  XCD: 'AG', XAF: 'CM', XOF: 'SN',
+  XAU: null, XAG: null, XPT: null, XPD: null, XDR: null
+};
+
+function codeToFlag(code) {
+  const country = flagOverrides[code];
+  if (country === null) return '';
+  const cc = country || code.slice(0, 2);
+  if (!/^[A-Z]{2}$/.test(cc)) return '';
+  return String.fromCodePoint(...cc.split('').map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+}
 
 let exchangeRates = { ...fallbackRates };
 let ratesLastUpdated = null;
@@ -479,7 +495,12 @@ const unitLabels = {
   XAF: 'XAF (FCFA) - Central African CFA', XCD: 'XCD ($) - East Caribbean Dollar',
   XOF: 'XOF (CFA) - West African CFA', XPF: 'XPF (₣) - CFP Franc',
   YER: 'YER (﷼) - Yemeni Rial', ZAR: 'ZAR (R) - South African Rand',
-  ZMW: 'ZMW (ZK) - Zambian Kwacha', ZWL: 'ZWL (Z$) - Zimbabwean Dollar'
+  ZMW: 'ZMW (ZK) - Zambian Kwacha', ZWL: 'ZWL (Z$) - Zimbabwean Dollar',
+  IQD: 'IQD (ع.د) - Iraqi Dinar', IRR: 'IRR (﷼) - Iranian Rial',
+  KPW: 'KPW (₩) - North Korean Won', SLE: 'SLE (Le) - Sierra Leonean Leone',
+  XAG: 'XAG (Ag) - Silver Troy Ounce', XAU: 'XAU (Au) - Gold Troy Ounce',
+  XDR: 'XDR (SDR) - IMF Special Drawing Rights',
+  XPD: 'XPD (Pd) - Palladium Troy Ounce', XPT: 'XPT (Pt) - Platinum Troy Ounce'
 };
 
 const categoryEl = document.getElementById('category');
@@ -519,8 +540,10 @@ function populateUnits() {
   fromUnitEl.innerHTML = '';
   toUnitEl.innerHTML = '';
   unitKeys.forEach((key, i) => {
-    fromUnitEl.innerHTML += `<option value="${key}">${unitLabels[key] || key}</option>`;
-    toUnitEl.innerHTML += `<option value="${key}">${unitLabels[key] || key}</option>`;
+    const flag = cat === 'currency' ? codeToFlag(key) + ' ' : '';
+    const label = flag + (unitLabels[key] || key);
+    fromUnitEl.innerHTML += `<option value="${key}">${label}</option>`;
+    toUnitEl.innerHTML += `<option value="${key}">${label}</option>`;
   });
   if (unitKeys.length > 1) {
     toUnitEl.selectedIndex = 1;
@@ -612,8 +635,9 @@ function showAllConversions(value, from, cat) {
       const result = base / u[key];
       const div = document.createElement('div');
       div.className = 'conv-item';
+      const flag = codeToFlag(key);
       const sym = currencySymbols[key] || '';
-      div.innerHTML = `<span class="conv-label">${unitLabels[key] || key}</span><span class="conv-value">${sym}${parseFloat(result.toFixed(4))}</span>`;
+      div.innerHTML = `<span class="conv-label">${flag ? flag + ' ' : ''}${unitLabels[key] || key}</span><span class="conv-value">${sym}${parseFloat(result.toFixed(4))}</span>`;
       conversionList.appendChild(div);
     });
     return;

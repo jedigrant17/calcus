@@ -1,5 +1,5 @@
 const CACHE = 'calc-cache-v1';
-const URLS = ['index.html', 'style.css', 'script.js', 'manifest.json', 'icon.svg'];
+const URLS = ['index.html', 'style.css', 'script.js', 'manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

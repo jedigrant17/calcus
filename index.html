@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Calc">
+  <meta name="theme-color" content="#16213e">
+  <meta name="description" content="A beautiful calculator and unit converter">
   <title>Calc & Converter</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
   <div class="container">
@@ -19,8 +27,15 @@
         <div class="expression" id="expression"></div>
         <div class="result" id="result">0</div>
       </div>
+      <div class="memory-row">
+        <button class="btn btn-sm" data-action="mc">MC</button>
+        <button class="btn btn-sm" data-action="mr">MR</button>
+        <button class="btn btn-sm" data-action="mplus">M+</button>
+        <button class="btn btn-sm" data-action="mminus">M−</button>
+      </div>
       <div class="buttons">
-        <button class="btn span-2" data-action="clear">C</button>
+        <button class="btn" data-action="percent">%</button>
+        <button class="btn" data-action="clear">C</button>
         <button class="btn" data-action="backspace">⌫</button>
         <button class="btn operator" data-action="divide">÷</button>
         <button class="btn" data-action="7">7</button>
@@ -107,8 +122,23 @@
         </div>
       </div>
     </div>
+    <div class="watermark">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+        <rect x="2" y="1" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="5" y1="4.5" x2="11" y2="4.5" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="5" y1="7" x2="8" y2="7" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="5" y1="9.5" x2="10" y2="9.5" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="5" y1="12" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+      CalcUs
+    </div>
   </div>
 
   <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
 </body>
 </html>

@@ -20,6 +20,21 @@ body {
   padding: 24px;
   width: 400px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel.active {
+  animation: slideUp 0.25s ease;
 }
 
 .tabs {
@@ -135,6 +150,33 @@ body {
 
 .span-2 {
   grid-column: span 2;
+}
+
+/* ---- MEMORY ROW ---- */
+
+.memory-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.memory-row .btn {
+  padding: 8px;
+  font-size: 11px;
+  background: #0a1a2a;
+  color: #556;
+  font-weight: 600;
+}
+
+.memory-row .btn:hover {
+  background: #1a2a4a;
+  color: #8899aa;
+}
+
+.btn-sm {
+  font-size: 11px !important;
+  padding: 8px !important;
 }
 
 /* ---- CONVERTER ---- */
@@ -455,4 +497,78 @@ body {
   color: #e94560;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* ---- RESPONSIVE ---- */
+
+@media (max-width: 440px) {
+  body {
+    align-items: flex-start;
+    padding: 8px;
+  }
+  .container {
+    width: 100%;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .btn {
+    padding: 14px 10px;
+    font-size: 16px;
+  }
+  .result {
+    font-size: 28px;
+  }
+  .display {
+    padding: 12px 16px;
+    min-height: 70px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .conversion-list {
+    max-height: 150px;
+  }
+}
+
+@media (min-width: 441px) and (max-width: 768px) {
+  .container {
+    width: 94%;
+  }
+}
+
+/* ---- WATERMARK ---- */
+
+.watermark {
+  text-align: center;
+  font-size: 10px;
+  color: #2a3a5a;
+  margin-top: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---- SELECTION ---- */
+
+::selection {
+  background: #e94560;
+  color: #fff;
+}
+
+/* ---- SCROLLBAR ---- */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a3a5a;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a4a6a;
 }

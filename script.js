@@ -16,9 +16,18 @@ let current = '0';
 let previous = '';
 let operation = null;
 let resetNext = false;
+let memory = 0;
+
+function formatNum(n) {
+  if (n === 'Error' || n === 'Infinity' || n === '-Infinity') return n;
+  const parts = n.split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return parts.join('.');
+}
 
 function updateDisplay() {
-  resultEl.textContent = current.length > 14 ? parseFloat(current).toExponential(6) : current;
+  const raw = current.length > 14 ? parseFloat(current).toExponential(6) : current;
+  resultEl.textContent = formatNum(raw);
 }
 
 function inputDigit(digit) {
@@ -103,6 +112,19 @@ document.querySelectorAll('#calculator .btn').forEach(btn => {
         current = current.startsWith('-') ? current.slice(1) : '-' + current;
         updateDisplay();
       }
+    } else if (action === 'percent') {
+      current = parseFloat(current / 100).toString();
+      updateDisplay();
+    } else if (action === 'mc') {
+      memory = 0;
+    } else if (action === 'mr') {
+      current = memory.toString();
+      resetNext = true;
+      updateDisplay();
+    } else if (action === 'mplus') {
+      memory += parseFloat(current) || 0;
+    } else if (action === 'mminus') {
+      memory -= parseFloat(current) || 0;
     }
   });
 });
